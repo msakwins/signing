@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Signer les pétitions contre la maltraitance animale</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Signer les pétitions contre la maltraitance animale</h1>
+      <p id="summary"></p>
+    </div>
+    <button id="edit-profile" class="icon" title="Mes coordonnées" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <div class="bar" id="total-bar" hidden><span></span></div>
+
+  <form id="profile" hidden>
+    <div class="row">
+      <label>Prénom<input name="firstName" required autocomplete="given-name"></label>
+      <label>Nom<input name="lastName" required autocomplete="family-name"></label>
+    </div>
+    <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+    <div class="row">
+      <label class="narrow">Code postal<input name="postalCode" required autocomplete="postal-code"></label>
+      <label>Ville<input name="city" required autocomplete="address-level2"></label>
+    </div>
+    <div class="row">
+      <label>Pays
+        <select name="country" required>
+          <option value="FR">France</option>
+          <option value="BE">Belgique</option>
+          <option value="CH">Suisse</option>
+          <option value="LU">Luxembourg</option>
+          <option value="CA">Canada</option>
+        </select>
+      </label>
+      <label>Téléphone<input name="phoneNumber" type="tel" placeholder="facultatif" autocomplete="tel"></label>
+    </div>
+    <label class="check"><input name="newsletter" type="checkbox"> Recevoir de L214 les suites des campagnes par e-mail</label>
+    <div class="actions">
+      <button type="button" id="back" class="secondary">Retour</button>
+      <button type="submit" class="primary">Enregistrer</button>
+    </div>
+  </form>
+
+  <section id="petitions" hidden>
+    <div id="banner" hidden>
+      <div class="banner-row">
+        <span id="banner-text"></span>
+        <button id="stop" class="ghost">Arrêter</button>
+      </div>
+      <div class="bar small"><span></span></div>
+    </div>
+    <p id="last-run" class="notice" hidden></p>
+
+    <nav class="tabs">
+      <button data-tab="todo" class="active">À signer <b id="count-todo"></b></button>
+      <button data-tab="done">Signées <b id="count-done"></b></button>
+    </nav>
+    <label class="check toolbar" id="toolbar"><input type="checkbox" id="all"> Tout cocher</label>
+    <ul id="list"></ul>
+    <p id="empty" class="empty" hidden></p>
+    <p id="error" class="error" hidden></p>
+
+    <footer>
+      <div class="actions">
+        <button id="sign" class="primary"></button>
+        <button id="mark-done" class="secondary" title="Classer les pétitions cochées dans « Signées » sans rien envoyer">Déjà signées</button>
+      </div>
+      <label class="switch"><input id="auto" type="checkbox"><span class="track"></span>Signer chaque jour les nouvelles</label>
+    </footer>
+  </section>
+
+  <p class="fineprint">Outil non officiel, sans lien avec L214. Vos coordonnées restent dans ce navigateur.</p>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

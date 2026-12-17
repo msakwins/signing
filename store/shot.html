@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>shot</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #fff4ee; display: flex; align-items: center; gap: 80px; padding: 0 110px; box-sizing: border-box; }
+  .text { flex: 1; }
+  img { width: 72px; height: 72px; }
+  h1 { font-size: 46px; line-height: 1.15; margin: 20px 0 16px; color: #16181d; letter-spacing: -.02em; }
+  p { font-size: 22px; line-height: 1.5; color: #5f6570; margin: 0; }
+  iframe { width: 480px; height: 600px; border: 0; border-radius: 18px; background: #f4f5f7; box-shadow: 0 20px 50px rgba(80, 40, 20, .18); flex: none; }
+  /* promo tile */
+  body.tile { width: 440px; height: 280px; padding: 0 36px; gap: 0; zoom: 2; }
+  html:has(body.tile) { width: 880px; height: 560px; }
+  body.tile h1 { font-size: 27px; margin: 12px 0 0; }
+  body.tile img { width: 64px; height: 64px; }
+</style>
+</head>
+<body>
+<div class="text">
+  <img src="../icons/icon128.png" alt="">
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const mode = q.get('mode') || 'list';
+  const copy = {
+    list: ['Toutes les pétitions de L214, signées en un clic', 'Cochez, cliquez sur « Signer » : chaque pétition est signée une fois, avec vos coordonnées.'],
+    done: ['Vos signatures, au même endroit', 'Les pétitions signées sur le site de L214 sont reconnues. Une option signe chaque jour les nouvelles.'],
+    tile: ['Signer les pétitions contre la maltraitance animale', ''],
+  }[mode];
+  document.getElementById('title').textContent = copy[0];
+  document.getElementById('sub').textContent = copy[1];
+
+  if (mode === 'tile') {
+    document.body.classList.add('tile');
+  } else {
+    // Sample data for the popup (harness storage), then show it.
+    fetch('/proxy?url=' + encodeURIComponent('https://www.l214.com/agir/petitions-protection-animale/'))
+      .then((r) => r.text())
+      .then((html) => {
+        const start = html.search(/toujours en cours/i);
+        const urls = [...html.slice(start, html.indexOf('</ul>', start)).matchAll(/href="(https:\/\/www\.l214\.com\/[^"#]+)/g)].map((m) => m[1]);
+        const done = urls.slice(3, 17);
+        const signed = Object.fromEntries(done.map((u, i) => [100 + i, { url: u, title: '', at: Date.now() - i * 86400000 }]));
+        localStorage.setItem('l214-signer-test', JSON.stringify({
+          profile: { firstName: 'Camille', lastName: 'Martin', email: 'camille@example.com', postalCode: '69001', city: 'Lyon', country: 'FR', phoneNumber: '', newsletter: false },
+          done, signed, auto: mode === 'done', skipped: urls.slice(20, 24),
+        }));
+        const f = document.createElement('iframe');
+        f.src = '/popup.html';
+        f.onload = () => setTimeout(() => {
+          if (mode === 'done') f.contentDocument.querySelector('[data-tab=done]').click();
+          document.title = 'ready';
+        }, 2500);
+        document.body.append(f);
+      });
+  }
+</script>
+</body>
+</html>

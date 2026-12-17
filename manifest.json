@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Signer les pétitions contre la maltraitance animale",
+  "short_name": "Pétitions",
+  "version": "1.0.0",
+  "description": "Outil non officiel : signe les pétitions en cours de L214 avec vos propres coordonnées, une seule fois chacune.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://www.l214.com/*", "https://petition.l214.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [{ "matches": ["https://www.l214.com/*"], "js": ["content.js"] }],
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Signer les pétitions contre la maltraitance animale",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  }
+}

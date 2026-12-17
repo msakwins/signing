@@ -1,0 +1,8 @@
+{
+  "name": "l214-signer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dry-run": "node test/dry-run.mjs"
+  }
+}
