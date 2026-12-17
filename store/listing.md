@@ -53,4 +53,4 @@ Tick the three certifications: not sold to third parties, not used for unrelated
 
 ## Privacy policy URL
 
-(the public address of store/privacy.html, once hosted)
+https://msakwins.github.io/signing/store/privacy.html
