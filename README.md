@@ -1,4 +1,4 @@
-# Pétitions L214 en un clic
+# Signer les pétitions contre la maltraitance animale
 
 Extension Chrome non officielle : signe les pétitions en cours de L214 avec vos propres coordonnées, une seule fois chacune.
 
